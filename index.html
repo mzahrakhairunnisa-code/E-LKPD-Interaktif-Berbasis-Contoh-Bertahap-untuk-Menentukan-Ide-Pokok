@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --sky:#dbeafe;
+  --yellow:#facc15;
+  --yellow-soft:#fef08a;
+  --orange:#fb923c;
+  --orange-dark:#ea580c;
+  --paper:#fff8e7;
+  --surface:#ffffff;
+  --ink:#172554;
+  --muted:#475569;
+  --green:#22c55e;
+  --pink:#f472b6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Nunito',system-ui,sans-serif}
+h1,h2,h3,.display{font-family:'Baloo 2',system-ui,sans-serif}
+button,input,select{font:inherit}
+input,select{outline:none}
+input:focus,select:focus{box-shadow:0 0 0 4px rgba(250,204,21,.55);border-color:var(--orange)!important}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(520px) rotate(360deg);opacity:.1}}
+@keyframes bounceSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.anim-pop{animation:pop .35s ease both}
+.floaty{animation:floaty 3.5s ease-in-out infinite}
+.wiggle{animation:wiggle 1.6s ease-in-out infinite}
+.bounce-soft{animation:bounceSoft 1.8s ease-in-out infinite}
+.confetti{position:fixed;top:0;width:12px;height:20px;border-radius:3px;z-index:80;pointer-events:none;animation:fall 2.8s ease-in forwards}
+.card-shadow{box-shadow:0 10px 0 rgba(29,78,216,.12)}
+.btn-press:active{transform:translateY(3px);box-shadow:none!important}
+.no-scrollbar::-webkit-scrollbar{display:none}
